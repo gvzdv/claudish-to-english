@@ -5,6 +5,16 @@ All notable changes to this project are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+- **README explains a missing block in the interactive TUI.** Verbose mode
+  (`"verbose": true` or `--verbose`) makes Claude Code show the original text
+  and ignore the hook's output, while `claude -p` and the debug log both look
+  healthy, so affected users had no way to tell why they saw nothing. The note
+  says to turn verbose off first, and describes the suspected Claude Code
+  rendering bug tracked in #5 for setups where that does not help.
+
 ## [0.10.0] - 2026-10-09
 
 ### Added
