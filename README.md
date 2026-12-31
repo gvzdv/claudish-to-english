@@ -162,17 +162,22 @@ Run `/reload-plugins` after edits; if it doesn't load, check the `/plugin`
 **Errors** tab.
 
 > [!WARNING]
-> **Known issue: no plain-English block in the interactive TUI on some setups.**
-> On some machines Claude Code drops the hook's output in the interactive
-> terminal UI, even though the hook runs and produces a rewrite. The same
-> setup shows the block in `claude -p`. This is a Claude Code bug, not a
-> plugin one. It was reported upstream, and the report was closed for
-> inactivity, not fixed. Reports so far cover macOS and Linux (including under
-> tmux), Claude Code 2.1.221 – 2.1.251. To check your setup, run with
-> `CLAUDISH_DEBUG=1`: if the debug log shows a rewrite but nothing appears on
-> screen, you are hitting it. On-demand rewrites (`/claudish file`,
-> `claudish-md.sh`) are not affected. Tracked in
+> **No plain-English block in the interactive TUI? Check verbose mode first.**
+> With `"verbose": true` in your settings (or the `--verbose` flag), Claude Code
+> shows the original text and ignores the hook's output, by design. The block
+> still shows in `claude -p`, and the debug log still shows a rewrite, so it
+> looks like a bug. Run `/config verbose=false`, start without `--verbose`, and
+> try again.
+>
+> **Suspected Claude Code bug.** If verbose is off, `CLAUDISH_DEBUG=1` logs a
+> rewrite, and there is still nothing on screen, you may be hitting a rendering
+> bug in Claude Code. Reports so far cover macOS, Linux (under tmux) and
+> Windows, Claude Code 2.1.221 – 2.1.251, but none of them say whether verbose
+> was off. The upstream report was closed for inactivity, without a fix. Please
+> add your setup, including your verbose setting, to
 > [#5](https://github.com/gvzdv/claudish-to-english/issues/5).
+>
+> On-demand rewrites (`/claudish file`, `claudish-md.sh`) are not affected.
 
 ---
 

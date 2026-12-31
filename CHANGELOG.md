@@ -8,12 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
-- **README warns about the interactive-TUI rendering bug.** On some setups
-  Claude Code drops `MessageDisplay` output in the interactive UI (it still
-  shows in `claude -p`). The upstream report was closed for inactivity rather
-  than fixed, so affected users installed the plugin, saw nothing, and had no
-  way to tell it was not their configuration. The note says how to confirm it
-  with `CLAUDISH_DEBUG=1` and points to #5.
+- **README explains a missing block in the interactive TUI.** Verbose mode
+  (`"verbose": true` or `--verbose`) makes Claude Code show the original text
+  and ignore the hook's output, while `claude -p` and the debug log both look
+  healthy, so affected users had no way to tell why they saw nothing. The note
+  says to turn verbose off first, and describes the suspected Claude Code
+  rendering bug tracked in #5 for setups where that does not help.
 
 ## [0.10.0] - 2026-10-09
 
